@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* AI-themed palette */
+  --ai-bg: #0B0F1A;
+  --ai-bg-sidebar: #0E1322;
+  --ai-bg-card: #121826;
+  --ai-border: rgba(255, 255, 255, 0.06);
+  --ai-primary: #4F8CFF;
+  --ai-accent: #7C5CFF;
+  --ai-cyan: #2EE6D6;
+  --ai-text: #F5F7FA;
+  --ai-text-secondary: #9AA4B2;
+  /* Legacy compatibility */
+  --aihub-primary: #4F8CFF;
+  --aihub-secondary: #7C5CFF;
+  --aihub-accent: #2EE6D6;
+  --aihub-dark: #0B0F1A;
+  --aihub-card: #121826;
+}
+
+html {
+  @apply antialiased;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ai-bg);
+  color: var(--ai-text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* AI glow utility */
+.ai-glow {
+  box-shadow: 0 0 20px rgba(79, 140, 255, 0.25);
+}
+.ai-glow-strong {
+  box-shadow: 0 0 28px rgba(79, 140, 255, 0.35);
+}
+.ai-glow-cyan {
+  box-shadow: 0 0 20px rgba(46, 230, 214, 0.2);
+}
+
+/* Primary button gradient */
+.btn-primary-ai {
+  background: linear-gradient(135deg, #4F8CFF 0%, #7C5CFF 100%);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.btn-primary-ai:hover {
+  box-shadow: 0 0 24px rgba(79, 140, 255, 0.4);
+  transform: scale(1.02);
+}
+
+/* Card panel style */
+.ai-card {
+  background-color: var(--ai-bg-card);
+  border: 1px solid var(--ai-border);
+}
+
+/* Confidence bar gradient */
+.ai-confidence-bar {
+  background: linear-gradient(90deg, #4F8CFF 0%, #2EE6D6 100%);
+}
+
+/* Voice nav: microphone listening animation */
+@keyframes voice-nav-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.voice-nav-ping {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  animation: voice-nav-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.voice-nav-ping-2 {
+  animation-delay: 0.25s;
+}
+.voice-nav-ping-3 {
+  animation-delay: 0.5s;
+}

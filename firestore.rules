@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /agents/{agentId} {
+      allow read: if resource.data.status == 'published' || isOwner(resource.data.creatorId);
+      allow create: if isSignedIn();
+      allow update, delete: if isOwner(resource.data.creatorId);
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isOwner(resource.data.userId);
+    }
+
+    match /favorites/{docId} {
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /chat_sessions/{sessionId} {
+      allow read, write: if isSignedIn() && request.auth.uid == resource.data.userId;
+    }
+  }
+}
